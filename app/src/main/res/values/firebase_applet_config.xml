@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-piersong-344fe134-eed9-4e95-9c9c-5065dc31fd3a</string>
+    <string name="recaptcha_site_key" translatable="false">6LdKZEIuAAAAANpszcpeWyGZnHCcLVsU0eQuW6BE</string>
+</resources>

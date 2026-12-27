@@ -1,0 +1,6 @@
+{
+  "name": "PiersonGPT",
+  "description": "AI workspace with Google Search-grounded chat, image, PDF, and PowerPoint generation, Google and Discord login, credit tracking, and dynamic regional subscription tiers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

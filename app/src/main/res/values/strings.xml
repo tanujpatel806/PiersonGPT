@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">PiersonGPT</string>
+    <string name="tagline">Google Engine &amp; Document Studio</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_in_discord">Sign in with Discord</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_plugins">Plugins</string>
+    <string name="nav_plans">Plans</string>
+    <string name="nav_account">Account</string>
+    <string name="chat_placeholder">Ask PiersonGPT any question…</string>
+    <string name="credits_label">Credits</string>
+    <string name="content_desc_logo">PiersonGPT Logo</string>
+    <string name="content_desc_send">Send question</string>
+    <string name="content_desc_new_chat">New chat</string>
+    <string name="content_desc_share">Share file</string>
+    <string name="content_desc_open">Open file</string>
+    <string name="discord_client_id" translatable="false">1574022687825723472</string>
+</resources>

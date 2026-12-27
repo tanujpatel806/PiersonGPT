@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated PiersonGPT user account with Google/Discord link, active subscription tier, country code, and credit balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "Optional user email address" },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL" },
+        "discordId": { "type": "string", "description": "Optional linked Discord user ID" },
+        "discordUsername": { "type": "string", "description": "Optional linked Discord username" },
+        "discordAvatarUrl": { "type": "string", "description": "Optional linked Discord avatar URL" },
+        "planId": {
+          "type": "string",
+          "enum": ["FREE", "GO", "PRO", "BUSINESS"],
+          "description": "Current PiersonGPT subscription tier"
+        },
+        "countryCode": { "type": "string", "description": "ISO 3166-1 alpha-2 country code for dynamic regional pricing" },
+        "creditsBalance": { "type": "integer", "description": "Available AI and Studio credits" },
+        "totalCreditsUsed": { "type": "integer", "description": "Cumulative credits consumed" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when account was created (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest update (FieldValue.serverTimestamp())" }
+      },
+      "required": ["userId", "displayName", "planId", "countryCode", "creditsBalance", "totalCreditsUsed", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A multi-turn PiersonGPT conversation thread.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Conversation title" },
+        "lastMessagePreview": { "type": "string", "description": "Short preview of latest message" },
+        "messageCount": { "type": "integer", "description": "Total messages in conversation" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": ["title", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual message inside a PiersonGPT chat session.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Message author role" },
+        "text": { "type": "string", "description": "Message body text" },
+        "citations": { "type": "array", "description": "Optional Google Search grounding source entries (Title||URL)" },
+        "searchGrounded": { "type": "boolean", "description": "Whether Google Search grounding was used" },
+        "creditsCharged": { "type": "integer", "description": "Credits deducted for this turn" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": ["role", "text", "creditsCharged", "createdAt"]
+    },
+    "CreationRecord": {
+      "title": "CreationRecord",
+      "description": "Metadata record of a locally generated Image, PDF, or PowerPoint file (no binary uploaded to Firebase).",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["IMAGE", "PDF", "PPTX"], "description": "Studio asset type" },
+        "title": { "type": "string", "description": "Asset title" },
+        "prompt": { "type": "string", "description": "User generation prompt" },
+        "localFilePath": { "type": "string", "description": "On-device file path for preview/share" },
+        "engineLabel": { "type": "string", "description": "Non-Firebase generator engine used" },
+        "creditsUsed": { "type": "integer", "description": "Credits deducted (2=Image, 4=PPTX, 5=PDF)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": ["type", "title", "prompt", "localFilePath", "engineLabel", "creditsUsed", "createdAt"]
+    },
+    "CreditLedgerEntry": {
+      "title": "CreditLedgerEntry",
+      "description": "Immutable audit entry for credit deductions and subscription grants.",
+      "type": "object",
+      "properties": {
+        "actionType": {
+          "type": "string",
+          "enum": ["CHAT", "IMAGE", "PPTX", "PDF", "PLAN_GRANT", "SIGNUP_BONUS"],
+          "description": "Type of credit movement"
+        },
+        "description": { "type": "string", "description": "Human-readable ledger note" },
+        "delta": { "type": "integer", "description": "Signed credit change (-1, -2, -4, -5, or positive grant)" },
+        "balanceAfter": { "type": "integer", "description": "Credit balance after transaction" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": ["actionType", "description", "delta", "balanceAfter", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, linked Discord info, active subscription tier, and credit balance."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User's saved PiersonGPT chat conversations."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Ordered turns inside a user's chat conversation."
+    },
+    "/users/{userId}/creations/{creationId}": {
+      "schema": { "$ref": "#/entities/CreationRecord" },
+      "description": "Index of locally generated images, PDFs, and PowerPoints."
+    },
+    "/users/{userId}/creditLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/CreditLedgerEntry" },
+      "description": "Immutable log of credit deductions and plan grants."
+    }
+  }
+}
